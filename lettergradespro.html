@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Letter Grades</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+    <style>
+        /* Global Styles */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Arial', sans-serif;
+            background: radial-gradient(circle, #ff7e5f, #feb47b, #6a11cb, #2575fc);
+            background-size: 200% 200%;
+            animation: circularBackground 10s infinite linear;
+            color: #fff;
+        }
+
+        @keyframes circularBackground {
+            0% {
+                background-position: 50% 0%;
+            }
+            25% {
+                background-position: 100% 50%;
+            }
+            50% {
+                background-position: 50% 100%;
+            }
+            75% {
+                background-position: 0% 50%;
+            }
+            100% {
+                background-position: 50% 0%;
+            }
+        }
+
+        .container-fluid {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.37);
+        }
+
+        h3 {
+            font-size: 2.5rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        p.fit {
+            font-size: 1.2rem;
+            margin-top: 10px;
+        }
+
+        .lop {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(15px);
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.37);
+        }
+
+        input.ba {
+            border: 2px solid #fff;
+            border-radius: 5px;
+            padding: 10px;
+            width: 100%;
+            color: #000;
+            font-size: 1rem;
+        }
+
+        button.maa {
+            background: #ff7e5f;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            color: #fff;
+            font-weight: bold;
+            font-size: 1rem;
+            transition: transform 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        button.maa:hover {
+            background: #feb47b;
+            transform: scale(1.05);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .per {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        a {
+            color: #fff;
+            text-decoration: underline;
+            font-size: 1rem;
+        }
+
+        a:hover {
+            text-decoration: none;
+            color: #feb47b;
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid text-center p-3 text-white">
+        <div class="my-5">
+            <h3>Letter Grades</h3>
+            <p class="fit">Display a grade conversion table and allow users to convert marks to letter grades (A, B, C, etc.).</p>
+        </div>
+    </div>
+
+    <div class="container col-5 lop shadow-lg p-3 my-5 rounded-4">
+        <div class="text-center my-2">
+            <span>Enter Your Grade:&nbsp;</span>
+            <input type="number" class="ba p-1" placeholder="Enter your score here!!!" id="scoreInput">
+        </div>
+        <button class="text-white p-2 maa d-block mx-auto border border-none rounded-3 my-2" onclick="letterGrades()">Check Classification</button>
+    </div>
+
+    <div class="container col-5 lop shadow-lg p-3 my-5 rounded-4 text-center"> 
+        <h5 class="my-2"><b>Your Classification:</b></h5>
+        <p class="per" id="displayGrades">F 😭</p>  
+    </div>
+
+    <div class="text-center per">
+        <a href="index.html" target="_blank">Back to Home</a>
+    </div>
+
+    <script>
+        function letterGrades() {
+            const grades = parseFloat(document.getElementById('scoreInput').value);
+            const displayGrades = document.getElementById('displayGrades');
+
+            if (!grades) {
+                alert('Enter your score!!! 🗣️');
+                return;
+            }
+
+            if (grades >= 70 && grades <= 100) {
+                displayGrades.textContent = "A 🎉. You are a star ⭐️🙌🏿";
+            } else if (grades >= 60 && grades < 70) {
+                displayGrades.textContent = "B 👍. Keep it up 👏";
+            } else if (grades >= 50 && grades < 60) {
+                displayGrades.textContent = "C 👌. Good job 👏";
+            } else if (grades >= 45 && grades < 50) {
+                displayGrades.textContent = "D 👎";
+            } else if (grades >= 40 && grades < 45) {
+                displayGrades.textContent = "E 😢";
+            } else if (grades < 40) {
+                displayGrades.textContent = "F 😭. You can do better!";
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="index.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js" integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q" crossorigin="anonymous"></script>
+</head>
+<body>
+    <div class="container-fluid bg-info text-center p-3 text-white">
+    <div class="my-5">
+    <h3>Letter Grades</h3><br>
+    <p class="fit">Display a grade conversion table and allow users to convert marks to letter grades (A, B, C, etc.).</p>
+    </div>
+    </div>
+
+    <div class="container col-5 lop shadow-lg p-3 my-5 rounded-4">
+    <div class="text-center my-2">
+    <span>Enter Your Grade:&nbsp;</span>
+    <input type="number" class="ba p-1" placeholder="Enter your score here!!!" id="scoreInput">
+    </div>
+    <button class="text-white  p-2 maa d-block maa  mx-auto border border-none rounded-3 my-2" onclick="letterGrades()">Check Classification</button>
+    </div>
+
+
+    <div class="container col-5 lop shadow-lg p-3 my-5 rounded-4 text-center"> 
+        <h5 class="my-2"><b>Your Classification:</b></h5> <br>
+        <p class="per" id="displayGrades">F😭</p>  
+    </div>
+    <div class="text-center per"><a  href="index.html" target="_blank" >Back to Home</a></div>
+
+    <script>
+    function letterGrades() {
+        const grades = (scoreInput.value)
+        console.log(grades)
+        // const displayGrades = document.getElementById('displayGrades');
+        if (!grades){
+            alert ('Enter your score!!!🗣️ ')
+        }
+        if (grades >= 70 && grades <= 100) {
+            displayGrades.textContent = "A 🎉. You are a star ⭐️🙌🏿";
+        } else if (grades >= 60 && grades < 70) {
+            displayGrades.textContent = "B 👍. Keep it up 👏";
+        } else if (grades >= 50 && grades < 60) {
+            displayGrades.textContent = "C 👌. Good job 👏";
+        } else if (grades >= 45 && grades < 50) {
+            displayGrades.textContent = "D 👎";
+        } else if (grades >= 40 && grades < 45) {
+            displayGrades.textContent = "E 😢";
+        } else if (grades < 40) {
+            displayGrades.textContent = "F 😭. You can do better!";}
+
+    }
+        
+    </script>
+    
+</body>
+
+</html>

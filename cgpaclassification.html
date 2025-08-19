@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="index.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js" integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q" crossorigin="anonymous"></script>
+</head>
+<body>
+    <div class="container-fluid bg-primary text-center p-3 text-white">
+    <div class="my-5">
+    <h3>CGPA Classification</h3><br>
+    <p class="fit">Display the explanation of CGPA classification and allow users to input their CGPA and calculate the classification (e.g., First Class, Second Class, etc.).</p>
+    </div>
+    </div>
+
+    <div class="container col-5 lop shadow-lg p-3 my-5 rounded-4">
+    <div class="text-center my-2">
+    <span>Enter Your CGPA:&nbsp;</span>
+    <input type="number" class="ba p-1" placeholder="Enter your CGPA here!!!" id="cgpaInput">
+    </div>
+    <button class="text-white  p-2 maa d-block maa  mx-auto border border-none rounded-3 my-2" onclick="classifyCgpa()">Check Classification</button>
+    </div>
+
+
+    <div class="container col-5 lop shadow-lg p-3 my-5 rounded-4 text-center"> 
+        <h5 class="my-2"><b>Your Classification:</b></h5> <br>
+        <p class="per" id="displayCgpa">Probation 👎. Advise to withdraw👉🏠</p>  
+    </div>
+    <div class="text-center per"><a href="index.html" target="_blank">Back to Home</a></div>
+
+    <script>
+    function classifyCgpa() {
+        const cgpa = (cgpaInput.value)
+        console.log(cgpa)
+        // const displayCgpa = document.getElementById('displayCgpa');
+        if (!cgpa){
+            alert ('Enter your CGPA!!!🗣️ ')
+        }
+        if (cgpa >= 4.5 && cgpa <= 5.0) {
+            displayCgpa.textContent = "First Class 💥👏🥇";
+        } else if (cgpa >= 3.5 && cgpa < 4.50) {
+            displayCgpa.textContent = "Second Class Upper 👍🥈";
+        } else if (cgpa >= 2.4 && cgpa < 3.50) {
+            displayCgpa.textContent = "Second Class Lower 👌🥉";
+        } else if (cgpa >= 1.5 && cgpa < 2.40) {
+            displayCgpa.textContent = "Third Class 👎"; 
+        } else if (cgpa >= 1 && cgpa < 1.50) {
+            displayCgpa.textContent = "Pass. You can do better";}
+        else if (cgpa < 1) {
+            displayCgpa.textContent = "Probation 👎. Advise to withdraw👉🏠"}
+    }
+
+    </script>
+    
+</body>
+
+</html>

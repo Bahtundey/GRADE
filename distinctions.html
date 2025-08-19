@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="index.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js" integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q" crossorigin="anonymous"></script>
+</head>
+<body>
+    <div class="container-fluid lol text-center p-3 text-white">
+    <div class="my-5">
+    <h3>Distinction/Merit/Pass</h3><br>
+    <p class="fit">Display the Distinction, Good, Credit, Fair, Poor  and Fail classification and allow users to calculate based on their marks or CGPA.</p>
+    </div>
+    </div>
+
+    <div class="container col-5 lop shadow-lg p-3 my-5 rounded-4">
+    <div class="text-center my-2">
+    <span>Enter Your Score:&nbsp;</span>
+    <input type="number" class="ba p-1" placeholder="Enter your score here!!!" id="scoresInput">
+    </div>
+    <button class="text-white  p-2 maa d-block maa  mx-auto border border-none rounded-3 my-2" onclick="PerformanceGrades()">Check Classification</button>
+    </div>
+
+
+    <div class="container col-5 lop shadow-lg p-3 my-5 rounded-4 text-center"> 
+        <h5 class="my-2"><b>Your Classification:</b></h5> <br>
+        <p class="per" id="displayFullGrades">Fail😭</p>  
+    </div>
+    <div class="text-center per"><a href="index.html" target="_blank" >Back to Home</a></div>
+
+    <script>
+        function PerformanceGrades() {
+            const Grades = (scoresInput.value)
+            console.log(Grades)
+        // const displayGrades = document.getElementById('displayGrades');
+        if (!Grades){
+            alert ('Enter your score!!!🗣️ ')
+        }
+        if (Grades >= 70 && Grades <= 100) {
+            displayFullGrades.textContent = "Distinction 🎉. You are a star BiG_D ⭐️🙌🏿";
+        } else if (Grades >= 60 && Grades < 70) {
+            displayFullGrades.textContent = "Good 👍. Keep it up 👏";
+        } else if (Grades >= 50 && Grades < 60) {
+            displayFullGrades.textContent = "Credit 👌. Good job 👏";
+        } else if (Grades >= 45 && Grades < 50) {
+            displayFullGrades.textContent = "Fair 👎. Work more!!!";
+        } else if (Grades >= 40 && Grades < 45) {
+            displayFullGrades.textContent = "Poor 😢";
+        } else if (Grades < 40) {
+            displayFullGrades.textContent = "Fail 😭. You can do better!";}
+
+
+        }
+
+    </script>
+    
+</body>
+
+</html>
